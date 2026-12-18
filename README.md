@@ -25,7 +25,7 @@ One shelf for all the browser games made by Kunsh and friends. Each game sits on
 - Connect a **private Blob store** to the project (Storage → Blob). That adds `BLOB_READ_WRITE_TOKEN`, which switches uploads on.
 - Optional environment variables:
   - `SHELF_PASSCODE`: friends must type this to add a new game (stops strangers uploading).
-  - `SHELF_ADMIN_KEY`: works as the edit code for every uploaded game, so Kunsh can fix or remove anything.
+  - `SHELF_ADMIN_KEY`: works as the edit code for every uploaded game (capital letters ignored), so it can fix or remove anything. On the live shelf it is set to the same word as the passcode.
 
 ## Run it locally
 ```
