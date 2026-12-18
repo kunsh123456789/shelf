@@ -20,10 +20,15 @@
     <a class="add" href="/add.html">+ Put your game on the shelf</a>
   </div>
 </header>
+<section id="gotw" class="gotw" hidden aria-label="Game of the week"></section>
 <nav class="filters" aria-label="Filter the shelf">
   <div class="frow"><span class="flabel">Makers</span><div id="makers" class="chips"></div></div>
   <div class="frow"><span class="flabel">Tags</span><div id="tags" class="chips"></div></div>
 </nav>
+<section id="favs" class="favs" hidden aria-label="Your favorites">
+  <h2 class="sec"><span class="star on">★</span> Your favorites <small>only you see these; they're saved in this browser</small></h2>
+  <div class="shelf mini" id="favShelf"></div>
+</section>
 <main id="shelf" class="shelf" aria-live="polite"><p class="empty">Loading the shelf…</p></main>
 <footer class="foot">
   <span id="count"></span>
@@ -41,6 +46,7 @@
     <p class="mature" id="dMature" hidden>Mature: violence or strong content. The game shows its own notice before play.</p>
     <div class="d-actions">
       <a class="play" id="dPlay" href="#">Play</a>
+      <button type="button" class="favbtn" id="dFav">☆ Favorite</button>
       <a class="ghost" id="dEdit" href="#" hidden>Edit cover &amp; listing</a>
     </div>
   </div>

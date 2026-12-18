@@ -1,27 +1,6 @@
 {
   "games": [
     {
-      "slug": "apademia",
-      "title": "Apademia",
-      "author": "Kunsh",
-      "description": "An AP Quest RPG: explore an overworld, enter five AP kingdoms and battle themed monsters by answering real AP-style practice questions.",
-      "tags": [
-        "rpg",
-        "2D",
-        "learning"
-      ],
-      "url": "/games/apademia/",
-      "external": false,
-      "cover": null,
-      "controls": "Arrows / WASD",
-      "mature": false,
-      "color": "#4b7bff",
-      "added": "2026-12-18",
-      "icon": "📚",
-      "screen": "fill",
-      "open": "player"
-    },
-    {
       "slug": "kill-the-gaddis",
       "title": "Kill the Gaddis",
       "author": "Kunsh",

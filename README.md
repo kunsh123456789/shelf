@@ -18,7 +18,6 @@ One shelf for all the browser games made by Kunsh and friends. Each game sits on
 | Game | Maker | Folder |
 |---|---|---|
 | Kill the Gaddis | Kunsh | `games/kill-the-gaddis/` |
-| Apademia | Kunsh | `games/apademia/` (built from the `kunsh123456789` repo with `vite build --base=./`) |
 
 ## Vercel setup
 - `vercel.json` sets the build (`node scripts/build-shelf.mjs`) and routes `/u/*` to `api/file.js`.
