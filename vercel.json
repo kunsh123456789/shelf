@@ -5,6 +5,17 @@
   "outputDirectory": ".",
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "kunsh-shelf.vercel.app"
+        }
+      ],
+      "destination": "https://game-shelf-club.vercel.app/",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "has": [
         {
