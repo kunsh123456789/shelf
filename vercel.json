@@ -3,10 +3,34 @@
   "framework": null,
   "buildCommand": "node scripts/build-shelf.mjs",
   "outputDirectory": ".",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "kunsh-shelf.vercel.app"
+        }
+      ],
+      "destination": "https://game-shelf-club.vercel.app/:path*",
+      "permanent": false
+    }
+  ],
   "rewrites": [
-    { "source": "/u/:path*", "destination": "/api/file?p=:path*" }
+    {
+      "source": "/u/:path*",
+      "destination": "/api/file?p=:path*"
+    }
   ],
   "headers": [
-    { "source": "/games.json", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }
+    {
+      "source": "/games.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
   ]
 }
