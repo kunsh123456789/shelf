@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Put your game on the shelf · The Shelf</title>
+<link rel="stylesheet" href="/shelf.css">
+<link rel="stylesheet" href="/add.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <p class="eyebrow"><a href="/">← Back to the shelf</a></p>
+    <h1 id="h1">Add a game</h1>
+  </div>
+</header>
+
+<div id="offline" class="notice" hidden>
+  Uploads aren't switched on for this shelf yet. Games can still be added through GitHub: see
+  <a href="https://github.com/kunsh123456789/shelf/blob/HEAD/CONTRIBUTING.md">CONTRIBUTING.md</a>.
+</div>
+
+<!-- Edit mode: unlock with the game's edit code -->
+<section id="unlock" class="card narrow" hidden>
+  <h2>Edit <span id="uTitle"></span></h2>
+  <p class="hint">Type the edit code you got when this game was put on the shelf.</p>
+  <form id="unlockForm" class="inline">
+    <input id="uKey" placeholder="XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" required>
+    <button class="btn">Unlock</button>
+  </form>
+  <p class="err" id="uErr"></p>
+</section>
+
+<main id="builder" class="builder" hidden>
+  <form id="form" class="steps" novalidate>
+
+    <section class="card">
+      <h2><span class="n">1</span> Your game</h2>
+      <div class="seg" id="srcSeg" role="tablist">
+        <button type="button" data-src="keep" hidden>Keep current game</button>
+        <button type="button" data-src="files" class="on">Upload files</button>
+        <button type="button" data-src="link">It's online already</button>
+      </div>
+
+      <div data-pane="keep" hidden><p class="hint">The game files stay as they are. Switch to "Upload files" to replace them.</p></div>
+
+      <div data-pane="files">
+        <label class="drop" id="drop">
+          <input type="file" id="pickFiles" multiple hidden>
+          <strong>Drop your game here</strong>
+          <span>a whole folder, a <b>.zip</b>, or a single <b>.html</b> file</span>
+          <span class="pickers">
+            <button type="button" class="btn small" id="btnFolder">Choose folder</button>
+            <button type="button" class="btn small ghosty" id="btnFile">Choose .zip / .html</button>
+          </span>
+        </label>
+        <input type="file" id="pickFolder" webkitdirectory multiple hidden>
+        <div id="fileInfo" class="fileinfo" hidden>
+          <p><b id="fiCount"></b> <span id="fiSize"></span> <button type="button" class="link" id="fiClear">clear</button></p>
+          <label class="field"><span>Start page <small>the page that opens the game</small></span>
+            <select id="entry"></select>
+          </label>
+          <p class="warn" id="fiWarn" hidden></p>
+        </div>
+      </div>
+
+      <div data-pane="link" hidden>
+        <label class="field"><span>Link to the game</span>
+          <input id="link" type="url" placeholder="https://my-game.vercel.app" inputmode="url">
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">2</span> About it</h2>
+      <label class="field"><span>Title</span><input id="title" maxlength="60" required placeholder="Space Frogs"></label>
+      <label class="field"><span>Made by <small>your name; it becomes a tag at the top of the shelf</small></span>
+        <input id="author" maxlength="40" required list="makerList" placeholder="Your name">
+        <datalist id="makerList"></datalist>
+      </label>
+      <label class="field"><span>Description <small id="descCount">0 / 300</small></span>
+        <textarea id="description" maxlength="300" rows="3" placeholder="One or two sentences about the game."></textarea>
+      </label>
+      <div class="field"><span>Tags <small>up to 6, press Enter after each</small></span>
+        <div class="tagbox" id="tagbox"><input id="tagIn" maxlength="20" placeholder="platformer, 2D…" list="tagList"></div>
+        <datalist id="tagList"></datalist>
+        <div class="suggest" id="tagSuggest"></div>
+      </div>
+      <label class="field"><span>Controls</span><input id="controls" maxlength="60" placeholder="Arrow keys + Space"></label>
+      <label class="check"><input type="checkbox" id="mature"> <span><b>Mature (18+)</b> — gore, strong violence or adult themes</span></label>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">3</span> Cover picture</h2>
+      <div class="seg" id="coverSeg">
+        <button type="button" data-cover="keep" hidden>Keep current</button>
+        <button type="button" data-cover="auto" class="on">Make one for me</button>
+        <button type="button" data-cover="image">Upload a picture</button>
+      </div>
+
+      <div data-cpane="auto">
+        <div class="field"><span>Colour</span>
+          <div class="swatches" id="swatches"></div>
+        </div>
+        <div class="field"><span>Icon <small>optional</small></span>
+          <div class="icons" id="icons"></div>
+        </div>
+      </div>
+
+      <div data-cpane="image" hidden>
+        <input type="file" id="pickCover" accept="image/*" hidden>
+        <div class="cropwrap">
+          <div class="crop" id="crop" tabindex="0" aria-label="Drag to move the picture">
+            <img id="cropImg" alt="" draggable="false" hidden>
+            <button type="button" class="btn small" id="btnCover">Choose a picture</button>
+          </div>
+          <div class="cropctl" id="cropCtl" hidden>
+            <p class="hint">Drag the picture to move it. Covers are tall (3 × 4).</p>
+            <label class="field"><span>Zoom</span><input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></label>
+            <label class="check"><input type="checkbox" id="showTitle" checked> <span>Show the title on the cover</span></label>
+            <button type="button" class="btn small ghosty" id="btnCover2">Pick a different picture</button>
+          </div>
+        </div>
+      </div>
+      <div data-cpane="keep" hidden><p class="hint">Your cover stays the same.</p></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">4</span> Settings</h2>
+      <div class="field"><span>When someone presses Play</span>
+        <div class="seg small" id="openSeg">
+          <button type="button" data-v="player" class="on">Play on the shelf</button>
+          <button type="button" data-v="tab">Open in a new tab</button>
+        </div>
+      </div>
+      <div class="field" id="screenField"><span>Screen shape <small>for "Play on the shelf"</small></span>
+        <div class="seg small" id="screenSeg">
+          <button type="button" data-v="fill" class="on">Fill the screen</button>
+          <button type="button" data-v="16:9">Wide 16:9</button>
+          <button type="button" data-v="4:3">Classic 4:3</button>
+          <button type="button" data-v="9:16">Phone 9:16</button>
+        </div>
+      </div>
+      <label class="field" id="passField" hidden><span>Shelf passcode <small>ask Kunsh for it</small></span>
+        <input id="passcode" autocomplete="off" spellcheck="false">
+      </label>
+    </section>
+
+    <div class="submit">
+      <button class="btn big" id="go">Put it on the shelf</button>
+      <button type="button" class="btn danger" id="del" hidden>Remove from the shelf</button>
+      <div class="progress" id="prog" hidden><i id="progBar"></i><span id="progText"></span></div>
+      <p class="err" id="err"></p>
+    </div>
+  </form>
+
+  <aside class="preview">
+    <p class="eyebrow">Preview</p>
+    <div class="mini-shelf"><div class="items" id="pvBox"></div><div class="plank"></div></div>
+    <p class="hint">This is how your game sits on the shelf.</p>
+  </aside>
+</main>
+
+<section id="done" class="card narrow" hidden>
+  <h2 id="doneTitle">It's on the shelf!</h2>
+  <div id="keyBox" hidden>
+    <p>Your <b>edit code</b> — save it somewhere. You need it to change or remove your game later:</p>
+    <p class="key" id="key"></p>
+    <p class="hint">It's also remembered in this browser.</p>
+  </div>
+  <p class="actions"><a class="btn" id="doneShelf" href="/">See it on the shelf</a> <a class="btn ghosty" id="donePlay" href="#">Play it</a></p>
+</section>
+
+<script src="/cover.js"></script>
+<script type="module" src="/add.js"></script>
+</body>
+</html>

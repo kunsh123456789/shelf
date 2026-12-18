@@ -1,0 +1,18 @@
+{
+  "name": "the-shelf",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-shelf.mjs",
+    "check": "node scripts/build-shelf.mjs --check",
+    "vendor": "esbuild scripts/vendor-entry.js --bundle --format=esm --minify --platform=browser --outfile=vendor/shelf-vendor.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "fflate": "^0.8.2"
+  },
+  "engines": { "node": ">=20" }
+}

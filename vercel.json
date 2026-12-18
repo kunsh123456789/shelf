@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node scripts/build-shelf.mjs",
+  "outputDirectory": ".",
+  "rewrites": [
+    { "source": "/u/:path*", "destination": "/api/file?p=:path*" }
+  ],
+  "headers": [
+    { "source": "/games.json", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }
+  ]
+}

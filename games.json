@@ -1,0 +1,46 @@
+{
+  "games": [
+    {
+      "slug": "apademia",
+      "title": "Apademia",
+      "author": "Kunsh",
+      "description": "An AP Quest RPG: explore an overworld, enter five AP kingdoms and battle themed monsters by answering real AP-style practice questions.",
+      "tags": [
+        "rpg",
+        "2D",
+        "learning"
+      ],
+      "url": "/games/apademia/",
+      "external": false,
+      "cover": null,
+      "controls": "Arrows / WASD",
+      "mature": false,
+      "color": "#4b7bff",
+      "added": "2026-12-18",
+      "icon": "📚",
+      "screen": "fill",
+      "open": "player"
+    },
+    {
+      "slug": "kill-the-gaddis",
+      "title": "Kill the Gaddis",
+      "author": "Kunsh",
+      "description": "3D first-person arcade gore shooter in black, white and red. Hunt a fictional gang through a night-time industrial district with fists, a chainsaw, a pistol and a shotgun.",
+      "tags": [
+        "shooter",
+        "3D",
+        "action"
+      ],
+      "url": "/games/kill-the-gaddis/",
+      "external": false,
+      "cover": null,
+      "controls": "WASD + mouse",
+      "mature": true,
+      "color": "#ff1a1a",
+      "added": "2026-12-18",
+      "icon": null,
+      "screen": "fill",
+      "open": "player"
+    }
+  ]
+}

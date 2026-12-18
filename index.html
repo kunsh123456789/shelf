@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shelf</title>
+<meta name="description" content="A shelf of browser games made by Kunsh and friends. Pick one off the shelf and play.">
+<link rel="stylesheet" href="/shelf.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <p class="eyebrow">Browser games by Kunsh &amp; friends</p>
+    <h1>The Shelf</h1>
+  </div>
+  <div class="tools">
+    <label class="search"><span class="sr">Search games</span>
+      <input id="q" type="search" placeholder="Search titles, makers, tags" autocomplete="off">
+    </label>
+    <a class="add" href="/add.html">+ Put your game on the shelf</a>
+  </div>
+</header>
+<nav class="filters" aria-label="Filter the shelf">
+  <div class="frow"><span class="flabel">Makers</span><div id="makers" class="chips"></div></div>
+  <div class="frow"><span class="flabel">Tags</span><div id="tags" class="chips"></div></div>
+</nav>
+<main id="shelf" class="shelf" aria-live="polite"><p class="empty">Loading the shelf…</p></main>
+<footer class="foot">
+  <span id="count"></span>
+  <span>Made a game? <a href="/add.html">Put it on the shelf</a>.</span>
+</footer>
+
+<dialog id="detail">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <div class="d-cover" id="dCover"></div>
+  <div class="d-body">
+    <p class="eyebrow" id="dBy"></p>
+    <h2 id="dTitle"></h2>
+    <p id="dDesc"></p>
+    <dl id="dMeta"></dl>
+    <p class="mature" id="dMature" hidden>Mature: violence or strong content. The game shows its own notice before play.</p>
+    <div class="d-actions">
+      <a class="play" id="dPlay" href="#">Play</a>
+      <a class="ghost" id="dEdit" href="#" hidden>Edit or remove</a>
+    </div>
+  </div>
+</dialog>
+<script src="/cover.js"></script>
+<script src="/shelf.js"></script>
+</body>
+</html>
