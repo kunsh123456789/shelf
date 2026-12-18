@@ -322,8 +322,6 @@ async function submit(e) {
     if (r.key) saveKey(t.id, r.key);
     $('#builder').hidden = true; $('#done').hidden = false;
     $('#doneTitle').textContent = st.mode === 'edit' ? 'Saved!' : "It's on the shelf!";
-    $('#keyBox').hidden = !r.key;
-    $('#key').textContent = r.key || '';
     $('#doneShelf').href = `/?fresh=1#${encodeURIComponent(t.id)}`;
     const pl = $('#donePlay'); pl.href = playHref(r.game);
     if (r.game.open === 'tab') pl.target = '_blank';
