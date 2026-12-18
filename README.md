@@ -6,7 +6,7 @@ One shelf for all the browser games made by Kunsh and friends. Each game sits on
 | Page | What it does |
 |---|---|
 | `/` | The shelf. **Makers** chips at the top (one per person with a game on the shelf) and **Tags** chips filter it; there's a search box too. |
-| `/add.html` | Put a game on the shelf from the browser: upload a folder / .zip / .html file or paste a link, then pick a cover (make one, or upload a picture and crop it), tags, controls, colour, icon, 18+ flag, how Play opens and the screen shape. |
+| `/add.html` | Put a game on the shelf from the browser: upload a folder / .zip / .html file, paste a Claude artifact's code (HTML or React; `artifact.js` wraps React ones so they run) or paste a link (claude.ai links open in a new tab, since claude.ai can't be framed), then pick a cover (make one, or upload a picture and crop it), tags, controls, colour, icon, 18+ flag, how Play opens and the screen shape. |
 | `/add.html?edit=<id>` | Change or remove an uploaded game with its edit code. |
 | `/play.html?g=<id>` | Plays a game inside the shelf, with a back button and fullscreen. |
 

@@ -39,6 +39,7 @@
       <div class="seg" id="srcSeg" role="tablist">
         <button type="button" data-src="keep" hidden>Keep current game</button>
         <button type="button" data-src="files" class="on">Upload files</button>
+        <button type="button" data-src="code">Paste a Claude artifact</button>
         <button type="button" data-src="link">It's online already</button>
       </div>
 
@@ -64,10 +65,19 @@
         </div>
       </div>
 
+      <div data-pane="code" hidden>
+        <p class="hint">Paste the artifact's <b>code</b> (in Claude: open the artifact, then Copy) and it plays right on the shelf. HTML and React artifacts both work. You can also paste its <b>claude.ai link</b>, but then Play opens it on claude.ai in a new tab.</p>
+        <label class="field"><span>Artifact code or link <small id="codeKind"></small></span>
+          <textarea id="code" rows="10" spellcheck="false" placeholder="Paste the artifact's code or link here"></textarea>
+        </label>
+        <p class="warn" id="codeWarn" hidden></p>
+      </div>
+
       <div data-pane="link" hidden>
         <label class="field"><span>Link to the game</span>
-          <input id="link" type="url" placeholder="https://my-game.vercel.app" inputmode="url">
+          <input id="link" type="url" placeholder="https://my-game.vercel.app or a claude.ai artifact link" inputmode="url">
         </label>
+        <p class="hint" id="linkNote" hidden>claude.ai artifact links open on claude.ai in a new tab, because claude.ai doesn't let other sites show them. To have it play right on the shelf, use <b>Paste a Claude artifact</b> and paste its code instead.</p>
       </div>
     </section>
 

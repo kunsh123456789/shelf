@@ -1,4 +1,5 @@
 import { upload, unzipSync } from '/vendor/shelf-vendor.js';
+import { detect, reactPage } from '/artifact.js';
 
 const { boxHTML, playHref, load, esc } = window.Shelf;
 const $ = s => document.querySelector(s);
@@ -245,17 +246,27 @@ async function submit(e) {
   e.preventDefault();
   $('#err').textContent = '';
   const title = $('#title').value.trim(), author = $('#author').value.trim();
-  if (st.src === 'files' && !st.files.length) return fail('Add your game first: drop its folder, a .zip or an .html file.');
-  if (st.src === 'files' && !$('#entry').value) return fail('Your game needs an .html start page.');
-  let link = '';
-  if (st.src === 'link') {
-    link = $('#link').value.trim();
+  let src = st.src, link = '', files = st.files, entry = $('#entry').value;
+  if (src === 'code') {
+    const code = $('#code').value.trim(), d = detect(code);
+    if (!d.kind) return fail('Paste your artifact\'s code (or its link) first.');
+    if (d.kind === 'link') { src = 'link'; link = code; }
+    else if (d.kind === 'html' || d.kind === 'react') {
+      const html = d.kind === 'html' ? code : reactPage(code, title || 'Game');
+      files = [{ path: 'index.html', blob: new Blob([html], { type: 'text/html' }) }];
+      entry = 'index.html'; src = 'files';
+    } else return fail('That doesn\'t look like artifact code. Copy the whole artifact from Claude and paste it again.');
+  }
+  if (src === 'files' && !files.length) return fail('Add your game first: drop its folder, a .zip or an .html file.');
+  if (src === 'files' && !entry) return fail('Your game needs an .html start page.');
+  if (src === 'link') {
+    link = link || $('#link').value.trim();
     if (!/^https:\/\/\S+\.\S+/.test(link)) return fail('Paste the full link to your game, starting with https://');
   }
   if (!title) return fail('Give your game a title.');
   if (!author) return fail('Put your name in "Made by".');
   if (st.coverMode === 'image' && !st.coverURL) return fail('Choose a cover picture, or switch to "Make one for me".');
-  const total = st.src === 'files' ? st.files.reduce((n, f) => n + f.blob.size, 0) : 0;
+  const total = src === 'files' ? files.reduce((n, f) => n + f.blob.size, 0) : 0;
   if (total > 150 * 1048576) return fail('That game is too big for the shelf (150 MB max).');
 
   const go = $('#go'); go.disabled = true;
@@ -267,7 +278,7 @@ async function submit(e) {
     const base = `g/${t.id}/${t.ver}/`;
     const payload = JSON.stringify({ id: t.id, ver: t.ver, ticket: t.ticket });
     const jobs = [];
-    if (st.src === 'files') st.files.forEach(f => jobs.push({ path: f.path, blob: f.blob }));
+    if (src === 'files') files.forEach(f => jobs.push({ path: f.path, blob: f.blob }));
     if (st.coverMode === 'image') jobs.push({ path: '__cover.jpg', blob: await (await fetch(st.coverURL)).blob() });
 
     const bytes = jobs.reduce((n, j) => n + j.blob.size, 0) || 1;
@@ -300,10 +311,11 @@ async function submit(e) {
       op: 'publish', id: t.id, ver: t.ver, ticket: t.ticket,
       settings: {
         title, author, description: $('#description').value, tags: st.tags, controls: $('#controls').value,
-        mature: $('#mature').checked, color: st.color, icon: st.icon, screen: st.screen, open: st.open,
+        mature: $('#mature').checked, color: st.color, icon: st.icon, screen: st.screen,
+        open: src === 'link' && isClaudeLink(link) ? 'tab' : st.open,
         showTitle: $('#showTitle').checked,
       },
-      game: st.src === 'files' ? { type: 'upload', entry: $('#entry').value } : st.src === 'link' ? { type: 'link', url: link } : { type: 'keep' },
+      game: src === 'files' ? { type: 'upload', entry } : src === 'link' ? { type: 'link', url: link } : { type: 'keep' },
       cover: st.coverMode === 'image' ? { type: 'upload' } : st.coverMode === 'keep' ? { type: 'keep' } : { type: 'none' },
     });
     try { localStorage.setItem('shelf-author', author); } catch {}
@@ -359,10 +371,29 @@ function drawPickers() {
 }
 const updateCount = () => { $('#descCount').textContent = `${$('#description').value.length} / 300`; };
 
+// ---------- Claude artifacts ----------
+// claude.ai won't let other sites show its pages in a frame, so a claude.ai link always opens in a new tab.
+function isClaudeLink(u) { try { return /(^|\.)(claude\.ai|claude\.site)$/.test(new URL(u).hostname); } catch { return false; } }
+function codeChanged() {
+  const code = $('#code').value, d = detect(code);
+  const label = { html: '· HTML artifact, plays on the shelf', react: '· React artifact, plays on the shelf', link: isClaudeLink(code.trim()) ? '· claude.ai link, opens on claude.ai in a new tab' : '· a link, opens in a new tab', unknown: '· not sure what this is' }[d.kind] || '';
+  $('#codeKind').textContent = label;
+  const warn = [...(d.warn || [])];
+  if (d.kind === 'link' && isClaudeLink(code.trim())) warn.unshift('Tip: claude.ai links can\'t play inside the shelf, only open on claude.ai. To play it right on the shelf, paste the artifact\'s code instead of its link.');
+  $('#codeWarn').hidden = !warn.length; $('#codeWarn').textContent = warn.join(' ');
+  if (!$('#title').value && d.kind === 'html') { const m = code.match(/<title>([^<]{1,60})<\/title>/i); if (m) { $('#title').value = m[1].trim(); preview(); } }
+}
+function linkChanged() {
+  const claude = isClaudeLink($('#link').value.trim());
+  $('#linkNote').hidden = !claude;
+}
+
 // ---------- start ----------
 async function start() {
   drawPickers();
   seg($('#srcSeg'), 'src', showSrc);
+  $('#code').addEventListener('input', codeChanged);
+  $('#link').addEventListener('input', linkChanged);
   seg($('#coverSeg'), 'cover', showCover);
   seg($('#openSeg'), 'v', v => { st.open = v; $('#screenField').hidden = v === 'tab'; });
   seg($('#screenSeg'), 'v', v => { st.screen = v; });

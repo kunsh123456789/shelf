@@ -113,6 +113,8 @@ export async function POST(request) {
         try { u = new URL(String(g.url)); } catch { /* fallthrough */ }
         if (!u || u.protocol !== 'https:') return json({ error: 'The game link must start with https://' }, 400);
         play = u.href; external = true; gamePrefix = null;
+        // claude.ai refuses to be shown inside other sites, so its links always open in a new tab.
+        if (/(^|\.)(claude\.ai|claude\.site)$/.test(u.hostname)) s.open = 'tab';
       } else if (g.type === 'keep' && old) {
         play = old.play; external = old.external;
       } else {

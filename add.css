@@ -96,3 +96,4 @@ input[type=range] { width: 100%; accent-color: #f2ebe3; }
   .builder { grid-template-columns: 1fr; }
   .preview { position: static; order: -1; }
 }
+#code { font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; min-height: 180px; }
