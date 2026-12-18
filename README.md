@@ -12,12 +12,10 @@ One shelf for all the browser games made by Kunsh and friends. Each game sits on
 
 ## Where games come from
 1. **Uploaded on the site** (easiest for friends). Files go to a private Vercel Blob store and are served from `/u/...`. Whoever uploads gets an **edit code** to change or remove it later.
-2. **In this repo** under `games/<slug>/` with a `shelf.json` (Kunsh's own games live here). `scripts/build-shelf.mjs` turns them into `games.json` on every deploy. See [CONTRIBUTING.md](CONTRIBUTING.md).
+2. **In this repo** under `games/<slug>/` with a `shelf.json`. `scripts/build-shelf.mjs` turns them into `games.json` on every deploy. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Games in the repo
-| Game | Maker | Folder |
-|---|---|---|
-| Kill the Gaddis | Kunsh | `games/kill-the-gaddis/` |
+None right now: every game on the shelf was uploaded through the site. To add one here, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Vercel setup
 - `vercel.json` sets the build (`node scripts/build-shelf.mjs`) and routes `/u/*` to `api/file.js`.

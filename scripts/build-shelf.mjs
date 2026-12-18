@@ -13,7 +13,7 @@ const games = [];
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const COVER_EXT = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg'];
 
-for (const slug of readdirSync(gamesDir).sort()) {
+for (const slug of existsSync(gamesDir) ? readdirSync(gamesDir).sort() : []) {
   const dir = join(gamesDir, slug);
   if (!statSync(dir).isDirectory()) continue;
   const where = `games/${slug}`;
