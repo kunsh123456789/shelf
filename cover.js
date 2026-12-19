@@ -7,13 +7,16 @@ window.Shelf = (() => {
   function coverHTML(g, big) {
     if (g.cover) return `<img src="${esc(g.cover)}" alt="" loading="lazy">`;
     const long = Math.max(0, ...String(g.title || '').split(/\s+/).map(w => w.length)) > 7;
-    return `<div class="gen" style="--a:${accent(g)}">${g.icon ? `<span class="gen-i">${esc(g.icon)}</span>` : ''}<span class="gen-t${big ? ' big' : ''}${long ? ' long' : ''}">${esc(g.title || 'Untitled')}</span><span class="gen-b">${esc(g.author || '')}</span></div>`;
+    return `<div class="gen" style="--a:${accent(g)}">${g.icon ? `<span class="gen-i">${esc(g.icon)}</span>` : ''}<span class="gen-t${big ? ' big' : ''}${long ? ' long' : ''}">${esc(g.title || 'Untitled')}</span>${big ? `<span class="gen-b">${esc(g.author || '')}</span>` : ''}</div>`;
   }
+
+  // The maker's circle in the corner: their first letter, in the same colour as their chip on the shelf.
+  const makerHTML = name => { const n = String(name || '').trim(); return n ? `<span class="who" style="--h:${hue(n.toLowerCase())}" aria-hidden="true">${esc(n[0].toUpperCase())}</span>` : ''; };
 
   function boxHTML(g, attrs = '') {
     return `<button class="box" ${attrs} style="--a:${accent(g)}" aria-label="${esc(g.title)} by ${esc(g.author)}">
       <span class="spine"></span>
-      <span class="face">${coverHTML(g)}${g.mature ? '<span class="badge">18+</span>' : ''}${g.cover && g.showTitle !== false ? `<span class="plate"><b>${esc(g.title)}</b><i>${esc(g.author)}</i></span>` : ''}</span>
+      <span class="face">${coverHTML(g)}${g.mature ? '<span class="badge">18+</span>' : ''}${makerHTML(g.author)}</span>
     </button>`;
   }
 

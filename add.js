@@ -223,7 +223,6 @@ function current() {
     color: st.color,
     icon: st.coverMode === 'auto' ? st.icon : (st.existing?.icon || ''),
     cover: st.coverMode === 'image' ? st.coverURL : st.coverMode === 'keep' ? st.existing?.cover : null,
-    showTitle: $('#showTitle').checked,
   };
 }
 function preview() { $('#pvBox').innerHTML = boxHTML(current(), 'type="button" tabindex="-1"'); }
@@ -313,7 +312,6 @@ async function submit(e) {
         title, author, description: $('#description').value, tags: st.tags, controls: $('#controls').value,
         mature: $('#mature').checked, color: st.color, icon: st.icon, screen: st.screen,
         open: src === 'link' && isClaudeLink(link) ? 'tab' : st.open,
-        showTitle: $('#showTitle').checked,
       },
       game: src === 'files' ? { type: 'upload', entry } : src === 'link' ? { type: 'link', url: link } : { type: 'keep' },
       cover: st.coverMode === 'image' ? { type: 'upload' } : st.coverMode === 'keep' ? { type: 'keep' } : { type: 'none' },
@@ -351,7 +349,7 @@ function fillFrom(g) {
   $('#del').hidden = false;
   $('#title').value = g.title; $('#author').value = g.author;
   $('#description').value = g.description || ''; $('#controls').value = g.controls || '';
-  $('#mature').checked = !!g.mature; $('#showTitle').checked = g.showTitle !== false;
+  $('#mature').checked = !!g.mature;
   st.tags = [...(g.tags || [])];
   st.color = g.color || st.color; st.icon = g.icon || '';
   st.open = g.open || 'player'; st.screen = g.screen || 'fill';
@@ -427,7 +425,6 @@ async function start() {
   $('#zoom').oninput = e => setZoom(+e.target.value);
   $('#crop').addEventListener('dragover', e => e.preventDefault());
   $('#crop').addEventListener('drop', e => { e.preventDefault(); loadCover(e.dataTransfer.files[0]); });
-  $('#showTitle').onchange = preview;
 
   // Text fields
   ['#title', '#author', '#mature'].forEach(s => $(s).addEventListener('input', preview));
