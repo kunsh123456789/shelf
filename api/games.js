@@ -140,6 +140,7 @@ export async function POST(request) {
         id, ...s, play, external, cover,
         source: 'upload',
         added: old?.added || today(),
+        addedAt: old ? (old.addedAt ?? null) : Date.now(),
         updated: today(),
         gamePrefix, coverPrefix, keyHash,
       };

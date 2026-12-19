@@ -13,7 +13,7 @@
   function toggleFav(id) {
     favs = isFav(id) ? favs.filter(x => x !== id) : [...favs, id];
     try { localStorage.setItem(FAV, JSON.stringify(favs)); } catch {}
-    render(); renderFavs(); syncDialogFav();
+    render(); renderFavs(); renderNew(); syncDialogFav();
   }
   const slotHTML = (g, i) => `<div class="slot">${boxHTML(g, `data-i="${i}"`)}<button type="button" class="star${isFav(g.id) ? ' on' : ''}" data-fav="${esc(g.id)}" aria-pressed="${isFav(g.id)}" aria-label="${isFav(g.id) ? 'Remove from' : 'Add to'} favorites: ${esc(g.title)}">${isFav(g.id) ? '★' : '☆'}</button></div>`;
 
@@ -24,38 +24,22 @@
     $('#favShelf').innerHTML = `<div class="row"><div class="items">${list.map(i => slotHTML(games[i], i)).join('')}</div><div class="plank"></div></div>`;
   }
 
-  // Game of the week: the same pick for everyone, changing every Monday (UTC).
-  // Games are put in a fixed shuffled order and the shelf walks through it one week at a time.
-  function fnv(str) { let h = 2166136261; for (const c of String(str)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; }
-  const DAY = 86400000;
-  const weekIndex = (t = Date.now()) => Math.floor((t / DAY + 3) / 7); // weeks since a Monday
-  function gameOfWeek() {
-    const pool = games;
-    if (!pool.length) return null;
-    const order = [...pool].sort((a, b) => fnv(a.id) - fnv(b.id) || a.id.localeCompare(b.id));
-    return order[weekIndex() % order.length];
+  // New on the shelf: the most recent additions, newest first.
+  const DAY = 86400000, NEW_DAYS = 14, NEW_MAX = 8;
+  function addedTime(g) {
+    if (g.addedAt) return g.addedAt;
+    // Older uploads have no exact time: their upload folder name (v<ms>) is the closest thing.
+    const v = [g.gamePrefix, g.coverPrefix].map(p => +(/\/v(\d+)\//.exec(p || '') || [])[1]).filter(Boolean);
+    if (v.length) return Math.min(...v);
+    return Date.parse(g.added || '') || 0;
   }
-  function renderGotw() {
-    const g = gameOfWeek(), el = $('#gotw');
-    el.hidden = !g;
-    if (!g) return;
-    const nextMonday = (weekIndex() + 1) * 7 * DAY - 3 * DAY;
-    const days = Math.max(1, Math.ceil((nextMonday - Date.now()) / DAY));
-    const i = games.indexOf(g);
-    el.style.setProperty('--a', accent(g));
-    el.innerHTML = `
-      <button type="button" class="gotw-cover" data-i="${i}" aria-label="More about ${esc(g.title)}">${coverHTML(g, true)}</button>
-      <div class="gotw-body">
-        <p class="eyebrow gotw-tag">★ Game of the week <span>· new pick in ${days} day${days === 1 ? '' : 's'}</span></p>
-        <h2>${esc(g.title)}</h2>
-        <p class="gotw-by">by ${esc(g.author)}${g.mature ? ' <span class="badge">18+</span>' : ''}</p>
-        ${g.description ? `<p class="gotw-desc">${esc(g.description)}</p>` : ''}
-        <div class="d-actions">
-          <a class="play" href="${esc(playHref(g))}"${g.open === 'tab' ? ' target="_blank" rel="noopener"' : ''}>Play</a>
-          <button type="button" class="ghost" data-i="${i}">More about it</button>
-          <button type="button" class="favbtn${isFav(g.id) ? ' on' : ''}" data-fav="${esc(g.id)}">${isFav(g.id) ? '★ Favorite' : '☆ Favorite'}</button>
-        </div>
-      </div>`;
+  function renderNew() {
+    const cutoff = Date.now() - NEW_DAYS * DAY;
+    const list = games.map((g, i) => [addedTime(g), i]).filter(([t]) => t >= cutoff)
+      .sort((x, y) => y[0] - x[0]).slice(0, NEW_MAX).map(([, i]) => i);
+    $('#fresh').hidden = !list.length;
+    if (!list.length) return;
+    $('#freshShelf').innerHTML = `<div class="row"><div class="items">${list.map(i => slotHTML(games[i], i)).join('')}</div><div class="plank"></div></div>`;
   }
 
   function matches(g) {
@@ -108,7 +92,6 @@
     b.textContent = on ? '★ Favorite' : '☆ Favorite';
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', on);
-    renderGotw();
   }
 
   function open(g) {
@@ -140,7 +123,7 @@
   document.addEventListener('click', e => {
     const star = e.target.closest('[data-fav]');
     if (star && !star.closest('dialog')) { toggleFav(star.dataset.fav); return; }
-    const b = e.target.closest('.box[data-i], .gotw-cover, .gotw .ghost');
+    const b = e.target.closest('.box[data-i]');
     if (b) open(games[+b.dataset.i]);
   });
   $('#dFav').addEventListener('click', () => current && toggleFav(current.id));
@@ -149,7 +132,7 @@
   q.addEventListener('input', render);
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => { current = null; history.replaceState(null, '', location.pathname + location.search); });
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { render(); renderFavs(); }, 120); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { render(); renderFavs(); renderNew(); }, 120); });
 
   const params = new URLSearchParams(location.search);
   load({ fresh: params.has('fresh') })
@@ -157,7 +140,7 @@
       games = d.games;
       const m = params.get('maker');
       if (m) activeMaker = low(m);
-      renderGotw(); renderFavs(); renderFilters(); render();
+      renderNew(); renderFavs(); renderFilters(); render();
       const hit = games.find(g => g.id === decodeURIComponent(location.hash.slice(1)));
       if (hit) open(hit);
     })
