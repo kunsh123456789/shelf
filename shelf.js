@@ -24,8 +24,8 @@
     $('#favShelf').innerHTML = `<div class="row"><div class="items">${list.map(i => slotHTML(games[i], i)).join('')}</div><div class="plank"></div></div>`;
   }
 
-  // New on the shelf: the most recent additions, newest first.
-  const DAY = 86400000, NEW_DAYS = 14, NEW_MAX = 8;
+  // New on the shelf: the three latest additions, newest first.
+  const NEW_MAX = 3;
   function addedTime(g) {
     if (g.addedAt) return g.addedAt;
     // Older uploads have no exact time: their upload folder name (v<ms>) is the closest thing.
@@ -34,8 +34,7 @@
     return Date.parse(g.added || '') || 0;
   }
   function renderNew() {
-    const cutoff = Date.now() - NEW_DAYS * DAY;
-    const list = games.map((g, i) => [addedTime(g), i]).filter(([t]) => t >= cutoff)
+    const list = games.map((g, i) => [addedTime(g), i])
       .sort((x, y) => y[0] - x[0]).slice(0, NEW_MAX).map(([, i]) => i);
     $('#fresh').hidden = !list.length;
     if (!list.length) return;
